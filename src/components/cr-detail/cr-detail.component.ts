@@ -118,6 +118,11 @@ export class CrDetailComponent implements OnInit, OnChanges {
 				return;
 		}
 
+		if (this.rejectControl.invalid) {
+			this.rejectControl.markAsTouched();
+			return;
+		}
+
 		this.submitting = true;
 		this.actionError = undefined;
 

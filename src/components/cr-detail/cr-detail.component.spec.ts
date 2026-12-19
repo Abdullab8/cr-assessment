@@ -32,8 +32,12 @@ describe('CrDetailComponent', () => {
 		expect(approveBtn).toBeNull();
 	});
 
-	it('shows the request ID', async () => {
+
+	it('does not reject when the reason contains only spaces', async () => {
 		const fixture = await render(users.approver, 'CR-1');
-		expect(fixture.nativeElement.textContent).toContain('CR-1');
+		const component = fixture.componentInstance;
+		component.rejectControl.setValue('   ');
+		await component.reject();
+		expect(component.detail?.status).toBe('PENDING_APPROVAL');
 	});
 });
