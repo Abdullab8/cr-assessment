@@ -47,20 +47,24 @@ view-states: both compenent use viewstate to manage updates
 
 | Invariant | How / where |
 |---|---|
-
+| Users only see requests from their own organization. | Mock API filters data by organization. /cr-api.service.ts |
+| Loading, error handling| ViewState model in list |
+| Invalid forms reasons cannot submitted | from validation |
 ## 4. Testing strategy
 <!-- What you tested (component/DOM vs pure) and why; what you deliberately skipped given the budget. -->
 
-- DOM test: testing buttons and visible elements
-- unit test: test componenet output
+- DOM test: testing buttons and visible elements example: ensure approve button is hidden for users with read permission
+- unit test: test componenet output: test computeDiff with empty list 
 
 ## 5. Assumptions
 <!-- Where the requirements left room for interpretation, the calls you made and why. -->
 
--
+- Assumed invalid or empty action reasons should prevent submission
+- Assumed users should only see change requests belonging to their own organization.
 
 ## 6. Where I used AI
 - I use it for initial setup, task planning, code searching, code writing, code autocomplete, code review, bug hunting
 
 ## 7. What I'd improve with more time
 - UI needs some updates
+- spacing between cr details history
