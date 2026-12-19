@@ -36,7 +36,11 @@
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
 template. -->
 
--
+The application uses two main components:
+- Cr List component: displays change requests, handles status filtering
+- CrDetail component: Displays the selected request, field differences, and approval/rejection actions.
+
+view-states: both compenent use viewstate to manage updates 
 
 ## 3. Invariants I keep
 <!-- Which properties the UI guarantees, and where in the component/template each is enforced. -->
@@ -47,7 +51,8 @@ template. -->
 ## 4. Testing strategy
 <!-- What you tested (component/DOM vs pure) and why; what you deliberately skipped given the budget. -->
 
-- there is both DOM test and unit test
+- DOM test: testing buttons and visible elements
+- unit test: test componenet output
 
 ## 5. Assumptions
 <!-- Where the requirements left room for interpretation, the calls you made and why. -->
