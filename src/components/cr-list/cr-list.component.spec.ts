@@ -31,3 +31,15 @@ describe('CrListComponent', () => {
 		expect(fixture.nativeElement.querySelector('.cr-list__table')).toBeNull();
 	});
 });
+
+it('filters requests by status', async () => {
+    const fixture = await render(users.approver);
+
+    fixture.componentInstance.onFilterChange('DRAFT');
+    fixture.detectChanges();
+
+    const rows = fixture.nativeElement.querySelectorAll('.cr-list__row');
+
+    expect(rows.length).toBe(1);
+    expect(rows[0].textContent).toContain('CR-3');
+});
