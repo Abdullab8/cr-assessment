@@ -51,7 +51,7 @@
 		<section class="cr-actions">
 			<p *ngIf="actionError" class="cr-actions__error" role="alert">{{ actionError }}</p>
 
-			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
+			<button *ngIf="canApprove" type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
 				Approve
 			</button>
 
@@ -67,6 +67,11 @@
 					Reject
 				</button>
 			</div>
+
+			<div *ngIf="state.status === 'empty'" class="cr-detail__empty">
+				<p>Change request not found.</p>
+			</div>
+
 		</section>
 	</ng-container>
 </section>
