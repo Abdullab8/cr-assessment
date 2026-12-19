@@ -21,7 +21,7 @@ import { Validators } from '@angular/forms';
 	imports: [CommonModule, ReactiveFormsModule],
 	templateUrl: './cr-detail.component.html',
 })
-export class CrDetailComponent implements OnChanges {
+export class CrDetailComponent implements OnInit, OnChanges {
 	@Input() id!: string;
 
 	state: ViewState<CrDetail> = idle();
@@ -34,6 +34,10 @@ export class CrDetailComponent implements OnChanges {
 	});
 
 	constructor(private readonly api: CrApiService, private readonly session: SessionService) {}
+
+	ngOnInit(): void {
+		void this.load();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
     	if (changes['id'] && this.id) {
