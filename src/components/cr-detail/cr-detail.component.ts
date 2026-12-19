@@ -31,7 +31,7 @@ export class CrDetailComponent implements OnInit {
 	actionError?: string;
 	// TODO: add validation so the form is invalid until a reason is entered.
 	rejectControl = new FormControl('', { nonNullable: true ,
-		validators: [Validators.required]
+		validators: [Validators.required,  Validators.pattern(/\S/)]
 
 	});
 
@@ -83,12 +83,53 @@ export class CrDetailComponent implements OnInit {
 
 	async approve(): Promise<void> {
 		// TODO: perform the approve action through the API and reflect the outcome in the view.
-		throw new Error('approve() not implemented');
+		// throw new Error('approve() not implemented');
+		if (!this.canApprove || this.submitting) {
+				return;
+		}
+
+		this.submitting = true;
+		this.actionError = undefined;
+
+		try {
+			const updated = await this.api.approve(
+				this.session.user,
+				this.id,
+				new Date().toISOString()
+			);
+
+			this.state = { status: 'loaded', data: updated };
+		} catch (err) {
+			this.actionError = (err as Error).message;
+		} finally {
+			this.submitting = false;
+		}
 	}
 
 	async reject(): Promise<void> {
 		// TODO: require a valid rejectControl, then perform the reject action through the API and
 		//       reflect the outcome in the view.
-		throw new Error('reject() not implemented');
+		// throw new Error('reject() not implemented');
+		if (!this.canApprove || this.submitting) {
+				return;
+		}
+
+		this.submitting = true;
+		this.actionError = undefined;
+
+		try {
+			const updated = await this.api.reject(
+				this.session.user,
+				this.id,
+				new Date().toISOString(),
+				this.rejectControl.value
+			);
+
+			this.state = { status: 'loaded', data: updated };
+		} catch (err) {
+			this.actionError = (err as Error).message;
+		} finally {
+			this.submitting = false;
+		}
 	}
 }
