@@ -21,4 +21,9 @@ describe('computeDiff', () => {
 		const rows = computeDiff(base, [{ ...base[0], quantity: 11 }, base[1]]);
 		expect(rows.find((r) => r.sku === 'SKU-A')?.kind).toBe('changed');
 	});
+
+	it('returns an empty result when both lists are empty', () => {
+		const result = computeDiff([], []);
+		expect(result.length).toBe(0);
+	});
 });

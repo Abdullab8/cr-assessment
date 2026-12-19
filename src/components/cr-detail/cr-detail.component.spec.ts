@@ -31,4 +31,9 @@ describe('CrDetailComponent', () => {
 		const approveBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.cr-actions__approve');
 		expect(approveBtn).toBeNull();
 	});
+
+	it('shows the request ID', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		expect(fixture.nativeElement.textContent).toContain('CR-1');
+	});
 });
