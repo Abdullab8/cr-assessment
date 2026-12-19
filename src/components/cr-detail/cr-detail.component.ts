@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
@@ -7,8 +7,6 @@ import { CrDetail, TimelineEntry } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
 import { computeDiff, DiffRow } from '../diff.util';
 import { formatMoney } from '../../common/money.util';
-
-
 import { canApprovePolicy } from '../../common/permissions';
 import { Validators } from '@angular/forms';
 
@@ -23,7 +21,7 @@ import { Validators } from '@angular/forms';
 	imports: [CommonModule, ReactiveFormsModule],
 	templateUrl: './cr-detail.component.html',
 })
-export class CrDetailComponent implements OnInit {
+export class CrDetailComponent implements OnChanges {
 	@Input() id!: string;
 
 	state: ViewState<CrDetail> = idle();
@@ -37,8 +35,10 @@ export class CrDetailComponent implements OnInit {
 
 	constructor(private readonly api: CrApiService, private readonly session: SessionService) {}
 
-	ngOnInit(): void {
-		void this.load();
+	ngOnChanges(changes: SimpleChanges): void {
+    	if (changes['id'] && this.id) {
+        	void this.load();
+    	}
 	}
 
 	async load(): Promise<void> {
